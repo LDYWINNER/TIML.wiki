@@ -174,6 +174,7 @@
 ![스크린샷 2023-06-21 오후 11 15 42](https://github.com/LDYWINNER/TIML/assets/79012707/c9377f8c-4ef8-4089-9049-2c9fbccbb86e)
 - Computing derivatives with respect to the loss L
 - computing dw1
+
     ![스크린샷 2023-06-21 오후 11 01 00](https://github.com/LDYWINNER/TIML/assets/79012707/ef5d73a7-6c61-4e6b-92a2-f2c6b42e1888)
 
 ## Gradient Descent on m Examples
