@@ -9,7 +9,7 @@
         - HOW an image is represented in a computer
             - To store an image, the computer stores 3 separate matrices corresponding to the red, green, and blue color channels of this image
             - Ex) If the image is 64x64 pixel, we have 3 64 by 64 matricies corresponding to the red, green, and blue pixel intensity values for the image
-    <img width="648" alt="스크린샷 2023-06-20 오후 6 58 01" src="https://github.com/LDYWINNER/TIML/assets/79012707/6d96aff3-338a-4540-9aeb-99170797634a" />
+    <img width="648" alt="스크린샷 2023-06-20 오후 6 58 01" src="https://github.com/LDYWINNER/TIML/assets/79012707/6d96aff3-338a-4540-9aeb-99170797634a"></img>
         - To turn this pixel intensity values into a feature vector, we should unroll all of these pixel values into an input feature vector x
             - define a feature vector x corresponding to this image
                 - a column with all the pixel intensity values from red, green, blue matrices in order
