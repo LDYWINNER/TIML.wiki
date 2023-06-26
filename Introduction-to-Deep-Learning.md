@@ -20,7 +20,7 @@
 
 - Supervised Learning with Neural Network?
     - Supervised Learning: we have some input x and we want to learn a function mapping to some output y
-> ![스크린샷 2023-06-20 오후 1 53 58](https://github.com/LDYWINNER/TIML/assets/79012707/400fcc61-1dc2-4383-9fbc-84006eb5e3ee)
+    - ![스크린샷 2023-06-20 오후 1 53 58](https://github.com/LDYWINNER/TIML/assets/79012707/400fcc61-1dc2-4383-9fbc-84006eb5e3ee)
 
 
 
