@@ -3,7 +3,7 @@
     - When we organize the computation of a NN, usually we have what is called a ‘forward pass’ or ‘forward propagation step’ followed by a ‘backward pass’ or ‘backward propagation step’
     
     - Logistic Regression: an algorithm for binary classification
-    <img width="750" alt="스크린샷 2023-06-20 오후 6 47 47" src="https://github.com/LDYWINNER/TIML/assets/79012707/99ed3cda-3184-4b8f-bcd3-e0247a1b3e2c" />
+    <img width="750" alt="스크린샷 2023-06-20 오후 6 47 47" src="https://github.com/LDYWINNER/TIML/assets/79012707/99ed3cda-3184-4b8f-bcd3-e0247a1b3e2c"></img>
         - We want to output a label(y) to recognize this image as either being a cat(1) or not (0)
     <img width="277" alt="스크린샷 2023-06-20 오후 6 50 09" src="https://github.com/LDYWINNER/TIML/assets/79012707/1bcbd268-74d9-468c-9c72-456216390906">
         - HOW an image is represented in a computer
