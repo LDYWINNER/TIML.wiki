@@ -83,3 +83,112 @@
 - SO in training the logistic regression model, we are going to try to find parameters w and b that minimize the overall cost function J.
 
 ## Gradient Descent
+![스크린샷 2023-06-21 오전 12 04 48](https://github.com/LDYWINNER/TIML/assets/79012707/aeb6f90f-a2d9-4933-889e-187a921b00a3)
+- Gradient Descent algorithm used to train or to learn the paraemters w on our training set
+    - We want to find w, b that minimizes J(w, b)
+- w could be higher dimensional but just for plotting the diagram, illustrated w as a single number as well as b
+- Cost function J(w, b) is then some surface above these horizontal axes w and b
+- So the height of the surface represents the value of J
+- This particular cost function J is a convex function
+- So it’s just a single big bowl which means it illustrates a big U shape, opposed to non-convex function that illustrates a wave shape
+- non-convex function has lots of different local optimal (극소?)
+- Since our cost function at the image J(w, b) is a convex function, this is one of the huge reasons why we use this particular cost function J for logistic regression
+
+
+![스크린샷 2023-06-21 오전 12 26 36](https://github.com/LDYWINNER/TIML/assets/79012707/36d16d34-7f0a-4467-9f29-dbf10b48f57f)
+- So to find a good value for the parameters, what we will do is initialize w and b to some initial value
+- And for logistic regression, almost any intialization method works
+    - Usually we initialize the values of 0
+    - Random initialization also works but people usually don’t do that for logistic regression
+- Because this function is convex, no matter where you intialize, you should get to the same point or roughly the same point
+- What gradient descent does is it starts at that initial point and then takes a step in the steepest downhill direction
+    - Each step is one iteration of gradient descent
+- After the iterations, we are aiming to converge to the global optimum
+
+
+![스크린샷 2023-06-21 오전 12 53 09](https://github.com/LDYWINNER/TIML/assets/79012707/67e9d5b3-d7ba-4dbc-98fa-70b4dddb9c35)
+- Ignore b just to make this one dimensional plot instead of a higher dimensional plot
+- Then, it repeatedly updates the value w(:= means update) until the algorithm converges
+    - alpha: learning rate
+        - controls how big a step we take on each iteration
+    - derivative of J(w) / derivative of w: represented by `dw` in code variable name
+        - basically the update of the change you want to make to the parameters w
+
+![스크린샷 2023-06-21 오전 12 59 10](https://github.com/LDYWINNER/TIML/assets/79012707/4e8a9d46-36af-4a1e-908c-6638f442c350)
+- The definition of a derivative is the slope of a function at the point
+- If the w is on the positive side(If we start off with a large value of w), the slope will be positive which makes alpha * slope positive and eventually taking a tep to the left.
+    - So the gradient descent will make the algorithm slowly decrease the parameter w
+- If the w is on the negative side(If we start off with a small value of w), the slope will be negative which makes alpha * slope negative and eventually taking a tep to the right.
+    - So the gradient descent will make the algorithm slowly increase the parameter w
+- Whether we start from a big w or a small w, gradient descent will make us move towards the global minimum
+
+![스크린샷 2023-06-21 오전 1 02 19](https://github.com/LDYWINNER/TIML/assets/79012707/570b73eb-6817-49b2-9652-79984a7404d8)
+- This was only an example for J(w) and with J(w, b) overall mechanism is the same
+- We are measuring the slope of the function with respect to one of the variables
+
+![스크린샷 2023-06-21 오전 1 03 10](https://github.com/LDYWINNER/TIML/assets/79012707/9a1387a0-f4f1-4d9a-81b3-55c58b0c5f86)
+- Just another notation for writing derivatives
+- No need to remember
+    - If it is a derivative of more than one variable, we use that symbol, which is called “partial derivative”
+
+## Derivatives 
+- Conclusion
+    1. The derivative of a function just means the slope of the function
+    2. The slope of a function can be different at different points on the function
+
+## Computation Graph
+- Computation of a NN are organized in terms of a forward pass(forward propagation step), in which we compute the output of the neural network, followed by a backward pass(back propagation step), which we use to compute gradients or compute derivatives
+- The computation graphs explains why it is organized in this way
+
+![스크린샷 2023-06-21 오후 7 49 15](https://github.com/LDYWINNER/TIML/assets/79012707/ab1b8910-3867-4027-aaef-765002a2e3c8)
+- the computation graph comes in handy when there is some distinguished or some special output variable, such as J in this case, that we want to optimize
+    - the graph organizes a computation with left-to-right computation
+- And in the case of a logistic regression, J is of course the cost function that we are trying to minimize
+- In order to compute derivatives, there will be a right-to-left pass
+
+## Derivatives with a Computation Graph
+![스크린샷 2023-06-21 오후 8 20 04](https://github.com/LDYWINNER/TIML/assets/79012707/719d6cf6-2cd8-4f8e-8c02-f08ab157821e)
+- If we want to compute the derivative of this final output variable, which usually is a variable we care most about (J), with respect to v, then we’ve done one step of back propagation
+
+![스크린샷 2023-06-21 오후 8 20 04](https://github.com/LDYWINNER/TIML/assets/79012707/e4df2757-9795-4d32-83d4-d46f2aeb98d0)
+- chain rule in calculus
+- when we are writing codes to implement back propagation, there will usually be some final output variable that you really care about
+    - A lot of computations will be computing the derivative of the final output variable, J in this case, with various intermediate variables such as a, b, c, u or v
+        - d finaloutputvar / d anyothervar
+        - we use `danyothervar` in code
+            - `dv` for dj/dv for example
+
+![스크린샷 2023-06-21 오후 9 07 20](https://github.com/LDYWINNER/TIML/assets/79012707/7c3055a2-756d-4a1e-9d16-761196116ad2)
+- du
+
+![스크린샷 2023-06-21 오후 9 28 54](https://github.com/LDYWINNER/TIML/assets/79012707/6a074468-dc58-4e8f-8f87-4f82613d543c)
+- db
+- The most efficient way to compute derivatives is through a right-to-left computation
+
+## Logistic Regression Gradient Descent
+- How to compute derivatives for implementing gradient descent for logistic regression
+![스크린샷 2023-06-21 오후 10 30 06](https://github.com/LDYWINNER/TIML/assets/79012707/efdc7a1a-bf45-46c2-89cc-255e7a9beac2)
+- two features: x1, x2
+- In logistic regression, what we want to do is to modify the parameters, w and b, in order to reduce the loss, L(a, y)
+
+![스크린샷 2023-06-21 오후 11 15 42](https://github.com/LDYWINNER/TIML/assets/79012707/c9377f8c-4ef8-4089-9049-2c9fbccbb86e)
+- Computing derivatives with respect to the loss L
+- computing dw1
+    ![스크린샷 2023-06-21 오후 11 01 00](https://github.com/LDYWINNER/TIML/assets/79012707/ef5d73a7-6c61-4e6b-92a2-f2c6b42e1888)
+
+## Gradient Descent on m Examples
+![스크린샷 2023-06-21 오후 11 30 37](https://github.com/LDYWINNER/TIML/assets/79012707/32292a40-74f6-4a54-a888-8405d1910d32)
+
+![스크린샷 2023-06-21 오후 11 54 12](https://github.com/LDYWINNER/TIML/assets/79012707/7dc51be1-4787-4658-9098-25c0c19336a3)
+- Assuming it has only 2 features
+- Wrapping this up into a concrete algorithm until when we should implement logistic regression with gradient descent working
+    1. Initialize J = 0, dw1 = 0, dw2 = 0, db = 0
+    2. Use a for loop over the training set and compute the derivative with respect to each training example and then add them up
+- Everything on this slide implements just one single step of gradient descent so we should repeat this loop multiple times to make multiple steps of gradient descent
+- Weakness implementing logistic regression this way
+    - we need 2 for loops
+        1. First for loop for looping over the m training examples and Second one for loop looping over all the features (w1, w2, …)
+        2. Vectorization technique is used for this problem
+            1. allows us to get rid of these explicit for loops
+
+
